@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velo — The Alt+K Command Bar for Brave</title>
+  <meta
+    name="description"
+    content="Instant command palette for Brave: fuzzy tab switcher, URL tracker stripper, math & unit converter, workspaces, and RAM Guard. Local-first, zero AI bloat."
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Velo Home">
+        <span class="brand-badge" aria-hidden="true">V</span>
+        <span class="brand-name">Velo</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-nav-primary" type="button" data-open-install>Add to Brave</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">Built for Brave · Manifest V3 · Local-First</div>
+        <h1 class="hero-title">
+          Every tab.<br />
+          Every command.<br />
+          <span class="hero-title-muted">One keystroke.</span>
+        </h1>
+        <p class="hero-sub">
+          Press <kbd>Alt</kbd> + <kbd>K</kbd> to jump across dozens of tabs, strip ad trackers from links, convert units and colors, and sleep idle tabs. Instant, private, and free of AI clutter.
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn-primary btn-lg" type="button" data-open-install>
+            Download for Brave — Free
+          </button>
+          <a class="btn-secondary btn-lg" href="#pricing">Explore Pro</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>39 KB bundle</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Zero &lt;all_urls&gt; permissions</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Works offline</span>
+        </div>
+
+        <!-- Interactive Live Demo -->
+        <div class="demo-stage" id="demo">
+          <div class="demo-toolbar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="demo-caption">Interactive preview — type or pick a quick example</div>
+            <div class="theme-switcher" role="group" aria-label="Preview theme">
+              <button class="theme-pill active" type="button" data-demo-theme="obsidian">Obsidian</button>
+              <button class="theme-pill" type="button" data-demo-theme="graphite">Graphite</button>
+              <button class="theme-pill" type="button" data-demo-theme="amber">Amber</button>
+              <button class="theme-pill" type="button" data-demo-theme="paper">Paper</button>
+            </div>
+          </div>
+
+          <div class="velo-window" data-theme="obsidian" id="demoPalette">
+            <div class="velo-search-row">
+              <div class="velo-mark">V</div>
+              <input
+                id="demoInput"
+                class="velo-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Try 18% of 240, #38bdf8, 24px to rem, !yt lofi, or search tabs..."
+                aria-label="Try Velo command bar"
+              />
+              <span class="velo-kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> <kbd>↵</kbd></span>
+            </div>
+
+            <div class="velo-presets" aria-label="Try example queries">
+              <span class="presets-label">Try:</span>
+              <button class="preset-chip" type="button" data-preset="18% of 240">18% of 240</button>
+              <button class="preset-chip" type="button" data-preset="#38bdf8">#38bdf8</button>
+              <button class="preset-chip" type="button" data-preset="24px to rem">24px to rem</button>
+              <button class="preset-chip" type="button" data-preset="!gh brave">!gh brave</button>
+              <button class="preset-chip" type="button" data-preset="now">now</button>
+              <button class="preset-chip" type="button" data-preset="">Reset</button>
+            </div>
+
+            <ul id="demoResults" class="velo-results" role="listbox" aria-label="Demo results"></ul>
+
+            <div id="demoToast" class="velo-toast hidden" role="status"></div>
+
+            <div class="velo-footer">
+              <span>6 open tabs · 2 sleeping</span>
+              <span>Zero-eval local engine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Precision Engineering</div>
+          <h2 class="section-title">Designed to disappear.<br />Built to save minutes every hour.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="bento-label">Fuzzy Switcher</div>
+            <h3>Jump to any tab in two keystrokes.</h3>
+            <p>
+              Search across open windows, bookmarks, recent history, and recently closed tabs from one keyboard-first surface. Press <kbd>Tab</kbd> on any item to mute, pin, sleep, or close it without reaching for your mouse.
+            </p>
+            <div class="bento-visual switcher-preview">
+              <div class="mini-row active">
+                <span class="mini-title">GitHub — brave/brave-browser</span>
+                <span class="mini-tag">CURRENT</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-title">Linear — Sprint Q4 Roadmap</span>
+                <span class="mini-tag">PIN</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-title">YouTube — Ambient Focus Mix</span>
+                <span class="mini-tag">AUDIO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-label">Tracker Stripper</div>
+            <h3>Share clean links automatically.</h3>
+            <p>
+              Strips 40+ ad and social tracking tags before copying, while keeping functional query parameters intact.
+            </p>
+            <div class="bento-visual url-compare">
+              <div class="url-line dirty">
+                <span class="url-pill bad">Before</span>
+                <code>site.com/post?id=42&amp;utm_source=x&amp;fbclid=IwAR...</code>
+              </div>
+              <div class="url-line clean">
+                <span class="url-pill good">Clean</span>
+                <code>site.com/post?id=42</code>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-label">RAM Guard</div>
+            <h3>Quiet memory savings.</h3>
+            <p>
+              Automatically hibernates idle background tabs while strictly protecting pinned tabs and anything playing audio.
+            </p>
+            <div class="bento-visual ram-meter">
+              <div class="ram-row">
+                <span>Active &amp; Protected</span>
+                <span>5 tabs</span>
+              </div>
+              <div class="ram-track"><div class="ram-fill" style="width: 32%;"></div></div>
+              <div class="ram-row muted">
+                <span>Hibernated by RAM Guard</span>
+                <span>19 tabs</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-label">Zero-Eval Evaluator</div>
+            <h3>Math, colors, units &amp; time.</h3>
+            <p>
+              Calculate splits, convert <code>px</code> to <code>rem</code>, preview hex swatches, or decode Unix timestamps right inside the bar—with zero network calls.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-label">Workspaces &amp; Snippets</div>
+            <h3>Switch context in one click.</h3>
+            <p>
+              Save an entire window into a named Workspace for later, or store <code>;trigger</code> text snippets for instant clipboard copy.
+            </p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="bento-label">Privacy Architecture</div>
+            <h3>Built for people who chose Brave for a reason.</h3>
+            <p>
+              Velo requests zero <code>&lt;all_urls&gt;</code> host permissions, runs no analytics scripts, and never phones home with your browsing history. Everything stays inside Brave’s local storage.
+            </p>
+            <div class="permission-pills">
+              <span>No &lt;all_urls&gt; access</span>
+              <span>No telemetry or tracking</span>
+              <span>No remote AI servers</span>
+              <span>Strict MV3 CSP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Simple Pricing</div>
+          <h2 class="section-title">Free forever for essentials.<br />Pro when you live in your browser.</h2>
+
+          <div class="billing-toggle" role="tablist" aria-label="Pro billing interval">
+            <button class="billing-btn active" type="button" data-billing="lifetime" role="tab" aria-selected="true">
+              Lifetime <span class="save-badge">Best Value</span>
+            </button>
+            <button class="billing-btn" type="button" data-billing="monthly" role="tab" aria-selected="false">
+              Monthly
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Free</div>
+            <div class="price-amount">$0 <span>forever</span></div>
+            <p class="price-desc">Everything you need for daily speed in Brave—no account required.</p>
+            <ul class="price-list">
+              <li><code>Alt+K</code> fuzzy tab, bookmark &amp; history switcher</li>
+              <li>Clean URL &amp; Markdown link copier</li>
+              <li>Instant math, color, unit &amp; timestamp converter</li>
+              <li>6 built-in <code>!bang</code> shortcuts + 1 custom bang</li>
+              <li>1 saved Workspace &amp; 3 Quick Snippets</li>
+              <li>Obsidian dark theme</li>
+            </ul>
+            <button class="btn-secondary btn-full" type="button" data-open-install>
+              Install Free Extension
+            </button>
+          </div>
+
+          <div class="price-card price-card-pro">
+            <div class="price-head-row">
+              <div class="price-tier">Velo Pro</div>
+              <span class="trial-pill">7-Day Free Trial</span>
+            </div>
+            <div class="price-amount" id="proPriceDisplay">$39 <span>one-time</span></div>
+            <p class="price-desc" id="proPriceSub">Pay once, unlock every Pro workflow on your browsers.</p>
+            <ul class="price-list">
+              <li><strong>RAM Guard</strong> automatic idle-tab hibernation</li>
+              <li><strong>Bulk Tab Ops:</strong> deduplicate, group by domain, close domain</li>
+              <li><strong>Unlimited</strong> Workspaces, Custom <code>!bangs</code> &amp; Snippets</li>
+              <li><strong>Focus Dim</strong> distraction-free reading overlay</li>
+              <li><strong>3 Pro Themes:</strong> Graphite, Amber Terminal &amp; Paper Light</li>
+              <li>7-day instant trial inside the extension, no card needed</li>
+            </ul>
+            <a id="proBuyBtn" class="btn-primary btn-full" href="#install" data-pro-checkout>
+              Get Velo Pro — $39
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head center">
+          <div class="section-kicker">Questions</div>
+          <h2 class="section-title">Everything you need to know.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does Velo work natively on Brave without slowing it down?</summary>
+            <p>
+              Yes. Velo is built in pure Vanilla JavaScript on Manifest V3 with a total package size under 40 KB. It only runs when you press <code>Alt+K</code> (or during the optional 5-minute RAM Guard alarm), so idle memory overhead is effectively zero.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change the Alt+K keyboard shortcut?</summary>
+            <p>
+              Yes. Open <code>brave://extensions/shortcuts</code> (or click <strong>Configure Brave Keyboard Shortcut</strong> right inside Velo) to bind any key combination you prefer.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Velo read or upload my browsing history?</summary>
+            <p>
+              No. Velo has zero external analytics, zero remote servers for tab search, and does not request <code>&lt;all_urls&gt;</code> permissions. Read our full <a href="privacy.html">Privacy Policy</a>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the 7-day Pro trial work?</summary>
+            <p>
+              Click the <strong>FREE</strong> pill inside Velo and select <strong>Start 7-Day Free Trial</strong>. No credit card or email is required—when the trial ends, Velo cleanly reverts to the Free tier without deleting your saved data.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-badge small" aria-hidden="true">V</span>
+        <span>Velo for Brave</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button class="footer-link-btn" type="button" data-open-install>Install</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Install Modal -->
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="installModalTitle">Add Velo to Brave</h3>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close modal">×</button>
+      </div>
+      <p class="modal-sub">Install in 30 seconds directly in Brave Browser:</p>
+      <ol class="install-steps">
+        <li>Download and unzip the Velo extension package (<code>velo-extension-v1.0.0.zip</code>).</li>
+        <li>Open <code>brave://extensions</code> and toggle <strong>Developer mode</strong> on.</li>
+        <li>Click <strong>Load unpacked</strong> and select the unzipped <code>velo-extension</code> folder.</li>
+        <li>Press <kbd>Alt</kbd> + <kbd>K</kbd> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> on Mac) anywhere in Brave.</li>
+      </ol>
+      <div class="modal-actions">
+        <a class="btn-primary" href="downloads/velo-extension-v1.0.0.zip" download>
+          Download Extension (.zip · 39 KB)
+        </a>
+        <button id="modalDoneBtn" class="btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
